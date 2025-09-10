@@ -2,13 +2,13 @@ const SERVER_SECRET = "sk_jfkdsfjsl";
 
 const getSecret = () => SERVER_SECRET;
 
-function doThing(secret: string) {
+async function doThing(secret: string) {
   "use cache";
-  return void 0;
+  return "result";
 }
 
 export default async function Page() {
   const key = getSecret();
-  doThing(key);
-  return <div>hi</div>;
+  const result = await doThing(key);
+  return <div>{result}</div>;
 }
