@@ -1,18 +1,14 @@
-import { unstable_cacheTag as cacheTag } from "next/cache";
-
 const SERVER_SECRET = "sk_jfkdsfjsl";
 
 const getSecret = () => SERVER_SECRET;
 
-export default function Page() {
-  const key = getSecret();
-  return <Inner key={key} />;
+function doThing(secret: string) {
+  "use cache";
+  return void 0;
 }
 
-async function Inner({ key }: { key: string }) {
-  "use cache";
-
-  await new Promise((resolve) => setTimeout(resolve, 100));
-
-  return <div>Inner</div>;
+export default async function Page() {
+  const key = getSecret();
+  doThing(key);
+  return <div>hi</div>;
 }
